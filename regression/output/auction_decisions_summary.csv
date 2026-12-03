@@ -1,0 +1,3 @@
+rule,cars_bought,money_losing_bought,total_profit,profit_per_car_bought
+baseline,14,10,-6000,-429.0
+v1,17,6,15800,929.0

@@ -1,0 +1,3 @@
+model,TN,FP,FN,TP,accuracy,precision_no_show,recall_no_show,total_value_test,value_per_appt,value_per_year_at_10000
+baseline (everyone shows),93,0,27,0,0.775,0.0,0.0,-3240,-27.0,-270000.0
+v1 tree,79,14,6,21,0.8333,0.6,0.7778,-1560,-13.0,-130000.0

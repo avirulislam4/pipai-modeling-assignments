@@ -1,0 +1,3 @@
+set,accuracy
+train,0.8571
+test,0.8333

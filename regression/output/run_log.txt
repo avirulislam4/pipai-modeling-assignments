@@ -1,0 +1,81 @@
+Data: 240 cars -> train 168, test 72
+
+=== Full model (all five features) ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             Sale_Price   R-squared:                       0.873
+Model:                            OLS   Adj. R-squared:                  0.869
+Method:                 Least Squares   F-statistic:                     222.7
+Date:                Wed, 02 Dec 2026   Prob (F-statistic):           1.19e-70
+Time:                        23:38:05   Log-Likelihood:                -1559.5
+No. Observations:                 168   AIC:                             3131.
+Df Residuals:                     162   BIC:                             3150.
+Df Model:                           5                                         
+Covariance Type:            nonrobust                                         
+================================================================================
+                   coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------
+const          2.17e+04   1093.279     19.847      0.000    1.95e+04    2.39e+04
+Mileage_K      -78.5928     13.879     -5.663      0.000    -105.999     -51.187
+Age_Years    -1300.6404    185.074     -7.028      0.000   -1666.110    -935.171
+Horsepower      75.0158      4.747     15.801      0.000      65.641      84.391
+Accident_yes -2171.7835    511.560     -4.245      0.000   -3181.970   -1161.597
+Num_Owners      62.9248    370.489      0.170      0.865    -668.686     794.535
+==============================================================================
+Omnibus:                        0.977   Durbin-Watson:                   2.077
+Prob(Omnibus):                  0.614   Jarque-Bera (JB):                0.634
+Skew:                          -0.112   Prob(JB):                        0.728
+Kurtosis:                       3.201   Cond. No.                     1.14e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.14e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+=== Reduced model (dropped ['Num_Owners']) ===
+                            OLS Regression Results                            
+==============================================================================
+Dep. Variable:             Sale_Price   R-squared:                       0.873
+Model:                            OLS   Adj. R-squared:                  0.870
+Method:                 Least Squares   F-statistic:                     280.0
+Date:                Wed, 02 Dec 2026   Prob (F-statistic):           6.78e-72
+Time:                        23:38:05   Log-Likelihood:                -1559.5
+No. Observations:                 168   AIC:                             3129.
+Df Residuals:                     163   BIC:                             3145.
+Df Model:                           4                                         
+Covariance Type:            nonrobust                                         
+================================================================================
+                   coef    std err          t      P>|t|      [0.025      0.975]
+--------------------------------------------------------------------------------
+const         2.176e+04   1023.723     21.258      0.000    1.97e+04    2.38e+04
+Mileage_K      -78.1533     13.595     -5.749      0.000    -104.997     -51.309
+Age_Years    -1291.6311    176.781     -7.306      0.000   -1640.707    -942.555
+Horsepower      75.0204      4.733     15.850      0.000      65.674      84.367
+Accident_yes -2176.6377    509.238     -4.274      0.000   -3182.191   -1171.085
+==============================================================================
+Omnibus:                        0.917   Durbin-Watson:                   2.079
+Prob(Omnibus):                  0.632   Jarque-Bera (JB):                0.585
+Skew:                          -0.109   Prob(JB):                        0.746
+Kurtosis:                       3.190   Cond. No.                     1.07e+03
+==============================================================================
+
+Notes:
+[1] Standard Errors assume that the covariance matrix of the errors is correctly specified.
+[2] The condition number is large, 1.07e+03. This might indicate that there are
+strong multicollinearity or other numerical problems.
+
+Adjusted R2: full 0.8691 | reduced 0.8698
+v1 features: ['Mileage_K', 'Age_Years', 'Horsepower', 'Accident_yes']; dropped: ['Num_Owners']
+
+Baseline predicted price (training average): $25,851
+                      model  test_R2  test_RMSE_dollars
+baseline (training average)   -0.014           6494.154
+              v1 regression    0.823           2716.143
+
+=== Decision on 40 auction lots ===
+    rule  cars_bought  money_losing_bought  total_profit  profit_per_car_bought
+baseline           14                   10         -6000                 -429.0
+      v1           17                    6         15800                  929.0
+
+Saved outputs to regression/output/

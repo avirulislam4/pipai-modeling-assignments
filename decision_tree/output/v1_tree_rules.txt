@@ -1,0 +1,22 @@
+|--- sms_reminder <= 0.50
+|   |--- prior_no_shows <= 0.50
+|   |   |--- lead_time_days <= 22.50
+|   |   |   |--- weights: [43.00, 8.00] class: 0
+|   |   |--- lead_time_days >  22.50
+|   |   |   |--- weights: [3.00, 12.00] class: 1
+|   |--- prior_no_shows >  0.50
+|   |   |--- lead_time_days <= 11.50
+|   |   |   |--- weights: [21.00, 42.00] class: 1
+|   |   |--- lead_time_days >  11.50
+|   |   |   |--- weights: [2.00, 36.00] class: 1
+|--- sms_reminder >  0.50
+|   |--- prior_no_shows <= 1.50
+|   |   |--- age <= 18.50
+|   |   |   |--- weights: [9.00, 8.00] class: 0
+|   |   |--- age >  18.50
+|   |   |   |--- weights: [125.00, 2.00] class: 0
+|   |--- prior_no_shows >  1.50
+|   |   |--- age <= 39.50
+|   |   |   |--- weights: [3.00, 16.00] class: 1
+|   |   |--- age >  39.50
+|   |   |   |--- weights: [10.00, 4.00] class: 0

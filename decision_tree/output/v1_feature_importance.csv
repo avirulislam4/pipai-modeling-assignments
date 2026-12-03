@@ -1,0 +1,8 @@
+,importance
+prior_no_shows,0.3776
+sms_reminder,0.3421
+lead_time_days,0.1523
+age,0.1279
+distance_miles,0.0
+new_patient,0.0
+appointment_hour,0.0

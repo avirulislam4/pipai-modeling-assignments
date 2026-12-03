@@ -1,0 +1,9 @@
+leaf,train_appts,train_no_show_rate,prediction
+3,47,0.0851,show
+4,9,0.6667,no-show
+6,42,0.5,no-show
+7,20,0.9,no-show
+10,13,0.3077,show
+11,126,0.0079,show
+13,11,0.7273,no-show
+14,12,0.1667,show
